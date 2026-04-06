@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PETLY Research — КМУ ИТМО 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050510;--glass:rgba(255,255,255,0.04);--glass-border:rgba(255,255,255,0.07);--text:#e2e8f0;--text-dim:#94a3b8;--accent:#a855f7;--accent2:#6366f1;--accent3:#3b82f6;--neon:#c084fc;--gradient:linear-gradient(135deg,#a855f7,#6366f1,#3b82f6);--gradient-text:linear-gradient(135deg,#c084fc,#818cf8,#60a5fa)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+.mono{font-family:'JetBrains Mono',monospace}
+.gradient-text{background:var(--gradient-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 40px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(5,5,16,0.8);border-bottom:1px solid rgba(255,255,255,0.04);transition:box-shadow .3s}
+.nav-links{display:flex;gap:28px}.nav-links a{color:var(--text-dim);text-decoration:none;font-size:13.5px;font-weight:500;letter-spacing:0.02em;transition:color .2s}.nav-links a:hover{color:var(--neon)}
+.section{max-width:1200px;margin:0 auto;padding:120px 40px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--glass-border),transparent);max-width:1200px;margin:0 auto}
+.glass-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:all .4s cubic-bezier(.16,1,.3,1)}.glass-card:hover{border-color:rgba(168,85,247,0.2);box-shadow:0 0 40px rgba(168,85,247,0.06);transform:translateY(-2px)}
+.glow-btn{background:var(--gradient);border:none;color:#fff;padding:16px 36px;border-radius:14px;font-family:'Outfit',sans-serif;font-weight:600;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:all .3s;position:relative}.glow-btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(168,85,247,0.35)}
+.outline-btn{background:transparent;border:1px solid var(--glass-border);color:var(--text);padding:16px 36px;border-radius:14px;font-family:'Outfit',sans-serif;font-weight:500;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:all .3s}.outline-btn:hover{border-color:var(--accent);background:rgba(168,85,247,0.05)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.anim{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}.anim.visible{opacity:1;transform:translateY(0)}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.3;animation:float 10s ease-in-out infinite;pointer-events:none}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,20px) scale(.95)}}
+.stat-num{font-size:52px;font-weight:800;line-height:1}
+.bar-row{display:flex;align-items:center;gap:14px;margin-bottom:16px}.bar-label{width:160px;font-size:13px;color:var(--text-dim);flex-shrink:0}.bar-track{flex:1;height:26px;background:rgba(255,255,255,0.03);border-radius:13px;overflow:hidden}.bar-fill{height:100%;border-radius:13px;transition:width 1.2s cubic-bezier(.16,1,.3,1);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:12px;font-weight:600;color:#fff}
+.phone-mock{background:#111127;border-radius:32px;padding:16px;border:1px solid rgba(255,255,255,0.06);width:360px;flex-shrink:0;box-shadow:0 0 80px rgba(168,85,247,0.08)}
+.tag{background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.18);padding:5px 12px;border-radius:8px;font-size:11px;font-weight:500;display:inline-block;margin:2px}
+.notif-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(255,255,255,0.02);border-radius:14px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.04)}
+.scenario{display:flex;gap:18px;margin-bottom:24px;align-items:flex-start}.scenario-icon{width:44px;height:44px;border-radius:14px;background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* Icon SVGs */
+.icon-wrap{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* Pie chart */
+.pie-wrap{width:200px;height:200px;border-radius:50%;position:relative;margin:0 auto}
+.pie-center{position:absolute;inset:28%;background:var(--bg);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:11px;color:var(--text-dim);font-weight:500;text-align:center;line-height:1.3;border:1px solid var(--glass-border)}
+.legend{display:flex;justify-content:center;gap:20px;margin-top:16px;flex-wrap:wrap}.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-dim)}.legend-dot{width:10px;height:10px;border-radius:50%}
+/* Channel bars */
+.ch-col{text-align:center;flex:1;min-width:80px}
+.ch-bar{border-radius:12px 12px 0 0;transition:height 1.2s cubic-bezier(.16,1,.3,1);display:flex;align-items:flex-start;justify-content:center;padding-top:10px;color:#fff;font-weight:700;font-size:14px;overflow:hidden;margin:0 auto;width:70px}
+/* 3D icon style */
+.icon-3d{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.icon-3d::before{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:rgba(255,255,255,0.12);border-radius:16px 16px 0 0}
+.icon-3d svg{position:relative;z-index:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3))}
+@media(max-width:768px){.nav{padding:12px 20px}.nav-links{display:none}.section{padding:70px 20px}h1{font-size:32px!important}h2{font-size:28px!important}.stat-num{font-size:36px}.grid-2,.grid-3{grid-template-columns:1fr}.solution-grid{grid-template-columns:1fr!important}.hero-buttons{flex-direction:column}.bar-label{width:100px;font-size:11px}.phone-mock{width:100%}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+<div style="display:flex;align-items:center;gap:10px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+<span style="font-weight:700;font-size:19px;letter-spacing:-0.02em">PETLY<span class="mono" style="color:#64748b;font-weight:400;font-size:13px;margin-left:6px">research</span></span>
+</div>
+<div class="nav-links">
+<a href="#problem">Проблема</a><a href="#data">Данные</a><a href="#solution">Решение</a><a href="#prototype">Прототип</a><a href="#conclusion">Выводы</a>
+</div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section style="position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden">
+<div class="orb" style="width:600px;height:600px;background:#a855f7;top:-150px;right:-150px"></div>
+<div class="orb" style="width:500px;height:500px;background:#6366f1;bottom:-100px;left:-100px;animation-delay:3s"></div>
+<div class="orb" style="width:350px;height:350px;background:#06b6d4;top:50%;left:40%;animation-delay:5s"></div>
+<div class="section" style="position:relative;z-index:2;padding-top:140px;padding-bottom:80px">
+<div class="anim"><div class="mono" style="color:var(--accent);font-size:13px;font-weight:500;letter-spacing:0.12em;margin-bottom:24px;display:flex;align-items:center;gap:10px"><span style="width:24px;height:1px;background:var(--accent);display:inline-block"></span>КМУ ИТМО · 2026</div></div>
+<div class="anim" data-delay="100"><h1 style="font-size:60px;font-weight:800;line-height:1.08;max-width:850px;letter-spacing:-0.03em;margin-bottom:28px">Как сделать маркетплейс<br><span class="gradient-text">клиенто­ориентированным</span><br>в сегменте pet‑care?</h1></div>
+<div class="anim" data-delay="200"><p style="font-size:19px;color:var(--text-dim);max-width:600px;line-height:1.7;margin-bottom:44px">Разработка цифрового решения на основе анализа цифровых следов, качественного исследования и прототипирования мобильного приложения</p></div>
+<div class="anim hero-buttons" data-delay="300" style="display:flex;gap:18px;flex-wrap:wrap">
+<a href="#solution" class="glow-btn">Перейти к решению <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<a href="#data" class="outline-btn">Данные исследования</a>
+</div>
+<div class="anim" data-delay="500" style="display:flex;gap:48px;margin-top:72px;flex-wrap:wrap">
+<div><div class="stat-num gradient-text">$52.9B</div><div style="font-size:13px;color:var(--text-dim);margin-top:6px">Прогнозируемый объём рынка pet-tech к 2035 г.</div></div>
+<div><div class="stat-num gradient-text">72</div><div style="font-size:13px;color:var(--text-dim);margin-top:6px">Респондента количественного опроса</div></div>
+<div><div class="stat-num gradient-text">78%</div><div style="font-size:13px;color:var(--text-dim);margin-top:6px">Готовы заполнить профиль питомца</div></div>
+</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ AUTHORS ═══════════════════ -->
+<section id="authors" class="section" style="padding-top:80px;padding-bottom:80px">
+<div class="anim grid-2">
+<div class="glass-card" style="padding:36px">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+<div class="icon-3d" style="background:linear-gradient(135deg,#a855f7,#7c3aed)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+<div><div style="font-size:12px;color:var(--accent);font-weight:600;letter-spacing:0.08em">АВТОР ИССЛЕДОВАНИЯ</div></div>
+</div>
+<div style="font-size:26px;font-weight:700;margin-bottom:8px">Неводничий Дмитрий Сергеевич</div>
+<div style="color:var(--text-dim);font-size:15px;line-height:1.7">Студент 3 курса бакалавриата<br>Факультет технологического менеджмента и инноваций<br>Университет ИТМО</div>
+</div>
+<div class="glass-card" style="padding:36px">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+<div class="icon-3d" style="background:linear-gradient(135deg,#6366f1,#4338ca)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/></svg></div>
+<div><div style="font-size:12px;color:var(--accent2);font-weight:600;letter-spacing:0.08em">НАУЧНЫЙ РУКОВОДИТЕЛЬ</div></div>
+</div>
+<div style="font-size:26px;font-weight:700;margin-bottom:8px">Белинская Ирина Викторовна</div>
+<div style="color:var(--text-dim);font-size:15px;line-height:1.7">Кандидат экономических наук, доцент<br>Факультет технологического менеджмента и инноваций<br>Университет ИТМО</div>
+</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ GOAL & TASKS ═══════════════════ -->
+<section id="goal" class="section">
+<div class="anim">
+<div class="mono" style="color:var(--accent);font-size:12px;font-weight:600;letter-spacing:0.12em;margin-bottom:14px">01 / ЦЕЛЬ И ЗАДАЧИ ИССЛЕДОВАНИЯ</div>
+<h2 style="font-size:40px;font-weight:700;line-height:1.2;max-width:750px;letter-spacing:-0.02em;margin-bottom:20px">Разработать <span class="gradient-text">клиенториентированную концепцию</span> цифрового решения для нишевого онлайн‑маркетплейса</h2>
+<p style="color:var(--text-dim);font-size:16px;max-width:650px;line-height:1.7;margin-bottom:52px">На основе анализа рынка, цифровых следов и качественного исследования — сформулировать требования к цифровому решению и визуализировать его в виде интерактивного прототипа мобильного приложения</p>
+</div>
+<div class="grid-3">
+<div class="anim glass-card" style="padding:30px"><div class="icon-3d" style="background:linear-gradient(135deg,#a855f7,#7c3aed);margin-bottom:18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div><div style="font-weight:600;font-size:17px;margin-bottom:8px">Кабинетный анализ рынка</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Исследование функциональности ведущих платформ pet-care сегмента, отраслевых отчётов и научных публикаций</div></div>
+<div class="anim glass-card" data-delay="80" style="padding:30px"><div class="icon-3d" style="background:linear-gradient(135deg,#6366f1,#4338ca);margin-bottom:18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div style="font-weight:600;font-size:17px;margin-bottom:8px">Глубинные интервью</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Полуструктурированные интервью с владельцами домашних животных для выявления критериев выбора платформы</div></div>
+<div class="anim glass-card" data-delay="160" style="padding:30px"><div class="icon-3d" style="background:linear-gradient(135deg,#3b82f6,#2563eb);margin-bottom:18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="10" width="4" height="8" rx="1"/><rect x="15" y="6" width="4" height="12" rx="1"/></svg></div><div style="font-weight:600;font-size:17px;margin-bottom:8px">Количественный опрос</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Валидация гипотез исследования на выборке из 24 респондентов по шкале Ликерта (1–5)</div></div>
+<div class="anim glass-card" data-delay="240" style="padding:30px"><div class="icon-3d" style="background:linear-gradient(135deg,#06b6d4,#0891b2);margin-bottom:18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></div><div style="font-weight:600;font-size:17px;margin-bottom:8px">Систематизация цифровых следов</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Классификация поведенческих, транзакционных данных и данных профиля питомца как основы data-driven-подхода</div></div>
+<div class="anim glass-card" data-delay="320" style="padding:30px"><div class="icon-3d" style="background:linear-gradient(135deg,#f59e0b,#d97706);margin-bottom:18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg></div><div style="font-weight:600;font-size:17px;margin-bottom:8px">Формирование концепции</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Разработка архитектуры решения: «карточка питомца», триггерные коммуникации, персонализация на основе данных</div></div>
+<div class="anim glass-card" data-delay="400" style="padding:30px"><div class="icon-3d" style="background:linear-gradient(135deg,#ec4899,#db2777);margin-bottom:18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><div style="font-weight:600;font-size:17px;margin-bottom:8px">Прототипирование</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Проектирование интерактивного прототипа мобильного приложения, демонстрирующего целевой клиентский путь</div></div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ PROBLEM ═══════════════════ -->
+<section id="problem" class="section">
+<div class="anim">
+<div class="mono" style="color:var(--accent);font-size:12px;font-weight:600;letter-spacing:0.12em;margin-bottom:14px">02 / ПОСТАНОВКА ПРОБЛЕМЫ</div>
+<h2 style="font-size:40px;font-weight:700;line-height:1.2;max-width:750px;letter-spacing:-0.02em;margin-bottom:20px">Существующие платформы воспроизводят модель <span class="gradient-text">классического маркетплейса</span></h2>
+<p style="color:var(--text-dim);font-size:16px;max-width:650px;line-height:1.7;margin-bottom:52px">Фокус на ассортименте, цене и логистике при минимальном использовании цифровых следов пользователей и профиля питомца для построения долгосрочной лояльности и роста LTV</p>
+</div>
+<div class="grid-2">
+<div class="anim glass-card" style="padding:32px;border-left:3px solid #ef4444"><div class="icon-3d" style="background:linear-gradient(135deg,#ef4444,#dc2626);margin-bottom:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/></svg></div><div style="font-weight:600;font-size:18px;margin-bottom:8px">Транзакционная ориентация</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Платформы оптимизируют конверсию отдельной покупки, не выстраивая долгосрочное взаимодействие с клиентом и его питомцем</div></div>
+<div class="anim glass-card" data-delay="100" style="padding:32px;border-left:3px solid #f59e0b"><div class="icon-3d" style="background:linear-gradient(135deg,#f59e0b,#d97706);margin-bottom:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><div style="font-weight:600;font-size:18px;margin-bottom:8px">Фрагментарное использование данных</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Профиль питомца редко становится ядром персонализации в e-commerce, хотя именно он способен обеспечить релевантные рекомендации</div></div>
+<div class="anim glass-card" data-delay="200" style="padding:32px;border-left:3px solid #06b6d4"><div class="icon-3d" style="background:linear-gradient(135deg,#06b6d4,#0891b2);margin-bottom:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><div style="font-weight:600;font-size:18px;margin-bottom:8px">Массовые коммуникации</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Отсутствие триггерных коммуникаций, привязанных к событиям жизненного цикла питомца и наблюдаемому поведению пользователя</div></div>
+<div class="anim glass-card" data-delay="300" style="padding:32px;border-left:3px solid #ec4899"><div class="icon-3d" style="background:linear-gradient(135deg,#ec4899,#db2777);margin-bottom:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><div style="font-weight:600;font-size:18px;margin-bottom:8px">Низкий уровень удержания</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Слабая лояльность при отсутствии дифференциации клиентского опыта: клиент легко мигрирует к конкуренту при минимальной разнице в цене</div></div>
+</div>
+<div class="anim glass-card" data-delay="400" style="margin-top:32px;padding:32px;text-align:center;border-color:rgba(168,85,247,0.15)">
+<div style="font-size:14px;color:var(--text-dim);margin-bottom:6px">Результат количественного опроса</div>
+<div class="stat-num gradient-text" style="font-size:64px">70%</div>
+<div style="font-size:17px;font-weight:500;margin-top:6px;max-width:500px;margin-left:auto;margin-right:auto">респондентов оценивают текущие платформы как «склад товаров», а не как клиенториентированный сервис</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ DATA ═══════════════════ -->
+<section id="data" class="section">
+<div class="anim">
+<div class="mono" style="color:var(--accent);font-size:12px;font-weight:600;letter-spacing:0.12em;margin-bottom:14px">03 / РЕЗУЛЬТАТЫ КОЛИЧЕСТВЕННОГО ИССЛЕДОВАНИЯ</div>
+<h2 style="font-size:40px;font-weight:700;line-height:1.2;max-width:750px;letter-spacing:-0.02em;margin-bottom:20px">Эмпирическая валидация <span class="gradient-text">ключевых гипотез</span></h2>
+<p style="color:var(--text-dim);font-size:16px;max-width:650px;line-height:1.7;margin-bottom:52px">Анкетирование 72 владельцев домашних животных по шкале Ликерта (1–5). Представлена доля респондентов с оценкой 4–5 («скорее согласен» / «полностью согласен»)</p>
+</div>
+
+<div class="grid-2" style="margin-bottom:28px">
+<!-- Bar Chart -->
+<div class="anim glass-card" style="padding:32px">
+<div style="font-weight:600;font-size:17px;margin-bottom:6px">Уровень согласия с утверждениями</div>
+<div style="color:var(--text-dim);font-size:13px;margin-bottom:24px">Доля ответов «скорее согласен» + «полностью согласен»</div>
+<div id="bar-chart">
+<div class="bar-row"><span class="bar-label">Готовность заполнить профиль питомца</span><div class="bar-track"><div class="bar-fill" data-width="78" style="width:0;background:linear-gradient(90deg,#a855f7,#c084fc)">78%</div></div></div>
+<div class="bar-row"><span class="bar-label">Готовность использовать приложение</span><div class="bar-track"><div class="bar-fill" data-width="74" style="width:0;background:linear-gradient(90deg,#6366f1,#818cf8)">74%</div></div></div>
+<div class="bar-row"><span class="bar-label">Оценка платформ как «склад»</span><div class="bar-track"><div class="bar-fill" data-width="70" style="width:0;background:linear-gradient(90deg,#3b82f6,#60a5fa)">70%</div></div></div>
+<div class="bar-row"><span class="bar-label">Позитивное отношение к персонализации</span><div class="bar-track"><div class="bar-fill" data-width="65" style="width:0;background:linear-gradient(90deg,#06b6d4,#22d3ee)">65%</div></div></div>
+<div class="bar-row"><span class="bar-label">Потребность в напоминаниях</span><div class="bar-track"><div class="bar-fill" data-width="61" style="width:0;background:linear-gradient(90deg,#f59e0b,#fbbf24)">61%</div></div></div>
+<div class="bar-row"><span class="bar-label">Не встречали единого профиля</span><div class="bar-track"><div class="bar-fill" data-width="57" style="width:0;background:linear-gradient(90deg,#ec4899,#f472b6)">57%</div></div></div>
+</div></div>
+
+<!-- Pie Chart -->
+<div class="anim glass-card" data-delay="100" style="padding:32px">
+<div style="font-weight:600;font-size:17px;margin-bottom:6px">Регулярность онлайн-покупок товаров для питомцев</div>
+<div style="color:var(--text-dim);font-size:13px;margin-bottom:28px">Распределение респондентов по частоте покупок</div>
+<div class="pie-wrap" style="background:conic-gradient(#a855f7 0deg 137deg, #06b6d4 137deg 227deg, #f59e0b 227deg 360deg)">
+<div class="pie-center"><span style="font-size:22px;font-weight:800;color:var(--text)">24</span><span style="font-size:10px">респондента</span></div>
+</div>
+<div class="legend">
+<div class="legend-item"><div class="legend-dot" style="background:#a855f7"></div>2–3 раза/мес. (38%)</div>
+<div class="legend-item"><div class="legend-dot" style="background:#06b6d4"></div>1 раз/мес. (25%)</div>
+<div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>Реже 1 раза/мес. (38%)</div>
+</div>
+</div>
+</div>
+
+<!-- Channel bars -->
+<div class="anim glass-card" data-delay="150" style="padding:32px;margin-bottom:44px">
+<div style="font-weight:600;font-size:17px;margin-bottom:6px">Предпочтительные каналы приобретения товаров</div>
+<div style="color:var(--text-dim);font-size:13px;margin-bottom:24px">Доля респондентов, использующих данный канал (множественный выбор)</div>
+<div style="display:flex;gap:24px;align-items:flex-end;justify-content:center;height:220px;padding-top:20px;flex-wrap:wrap">
+<div class="ch-col"><div class="ch-bar" data-height="190" style="height:0;background:linear-gradient(180deg,#a855f7,#7c3aed)">88%</div><div style="font-size:12px;color:var(--text-dim);margin-top:10px">Крупные маркетплейсы</div></div>
+<div class="ch-col"><div class="ch-bar" data-height="116" style="height:0;background:linear-gradient(180deg,#06b6d4,#0891b2)">54%</div><div style="font-size:12px;color:var(--text-dim);margin-top:10px">Специализированные зоомагазины</div></div>
+<div class="ch-col"><div class="ch-bar" data-height="46" style="height:0;background:linear-gradient(180deg,#f59e0b,#d97706)">21%</div><div style="font-size:12px;color:var(--text-dim);margin-top:10px">Интернет-магазины брендов</div></div>
+<div class="ch-col"><div class="ch-bar" data-height="46" style="height:0;background:linear-gradient(180deg,#ec4899,#db2777)">21%</div><div style="font-size:12px;color:var(--text-dim);margin-top:10px">Приложения офлайн-сетей</div></div>
+</div></div>
+
+<!-- Key Insights -->
+<div class="anim" data-delay="250">
+<div style="font-size:12px;color:var(--accent);font-weight:600;letter-spacing:0.1em;margin-bottom:18px">КЛЮЧЕВЫЕ ЭМПИРИЧЕСКИЕ ВЫВОДЫ</div>
+<div class="grid-3">
+<div class="glass-card" style="padding:28px;border-top:2px solid #a855f7"><div class="gradient-text" style="font-size:40px;font-weight:800;margin-bottom:10px">78%</div><div style="color:var(--text-dim);font-size:14px;line-height:1.6">респондентов выражают готовность заполнить подробный профиль питомца при условии получения релевантных персонализированных рекомендаций</div></div>
+<div class="glass-card" style="padding:28px;border-top:2px solid #06b6d4"><div style="font-size:40px;font-weight:800;color:#22d3ee;margin-bottom:10px">74%</div><div style="color:var(--text-dim);font-size:14px;line-height:1.6">подтвердили готовность использовать приложение с единым цифровым профилем питомца и системой персональных рекомендаций</div></div>
+<div class="glass-card" style="padding:28px;border-top:2px solid #f59e0b"><div style="font-size:40px;font-weight:800;color:#fbbf24;margin-bottom:10px">88%</div><div style="color:var(--text-dim);font-size:14px;line-height:1.6">совершают покупки через крупные маркетплейсы, однако отмечают дефицит персонализации и учёта особенностей питомца</div></div>
+</div></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ SOLUTION ═══════════════════ -->
+<section id="solution" class="section">
+<div class="anim">
+<div class="mono" style="color:var(--accent);font-size:12px;font-weight:600;letter-spacing:0.12em;margin-bottom:14px">04 / ПРЕДЛАГАЕМОЕ РЕШЕНИЕ</div>
+<h2 style="font-size:40px;font-weight:700;line-height:1.2;max-width:750px;letter-spacing:-0.02em;margin-bottom:16px"><span class="gradient-text">PETLY</span> — клиенториентированный маркетплейс, построенный вокруг профиля питомца</h2>
+<p style="color:var(--text-dim);font-size:16px;max-width:650px;line-height:1.7;margin-bottom:56px">Цифровое решение основано на трёх взаимосвязанных компонентах, системно использующих данные о питомце, поведении клиента и транзакционные паттерны</p>
+</div>
+
+<!-- 3 Pillars -->
+<div class="grid-3" style="margin-bottom:60px">
+<div class="anim glass-card" style="padding:36px;position:relative;overflow:hidden">
+<div style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;background:#a855f7;border-radius:50%;filter:blur(70px);opacity:0.08"></div>
+<div class="mono" style="font-size:10px;color:#a855f7;font-weight:600;letter-spacing:0.12em;margin-bottom:18px">CORE · ЯДРО СИСТЕМЫ</div>
+<div class="icon-3d" style="background:linear-gradient(135deg,#a855f7,#7c3aed);margin-bottom:18px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></div>
+<div style="font-weight:700;font-size:22px;margin-bottom:12px">Карточка питомца</div>
+<div style="color:var(--text-dim);font-size:14px;line-height:1.7">Единый цифровой профиль, агрегирующий анкетные, поведенческие и транзакционные данные. Служит основой для настройки всех персонализированных сценариев и рекомендаций.</div>
+</div>
+<div class="anim glass-card" data-delay="100" style="padding:36px;position:relative;overflow:hidden">
+<div style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;background:#06b6d4;border-radius:50%;filter:blur(70px);opacity:0.08"></div>
+<div class="mono" style="font-size:10px;color:#06b6d4;font-weight:600;letter-spacing:0.12em;margin-bottom:18px">ENGAGEMENT · ВОВЛЕЧЕНИЕ</div>
+<div class="icon-3d" style="background:linear-gradient(135deg,#06b6d4,#0891b2);margin-bottom:18px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+<div style="font-weight:700;font-size:22px;margin-bottom:12px">Триггерные коммуникации</div>
+<div style="color:var(--text-dim);font-size:14px;line-height:1.7">Система контекстных уведомлений, основанная на событиях жизненного цикла питомца, сезонности и паттернах потребления. Переход от массовых рассылок к точечным контактам.</div>
+</div>
+<div class="anim glass-card" data-delay="200" style="padding:36px;position:relative;overflow:hidden">
+<div style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;background:#f59e0b;border-radius:50%;filter:blur(70px);opacity:0.08"></div>
+<div class="mono" style="font-size:10px;color:#f59e0b;font-weight:600;letter-spacing:0.12em;margin-bottom:18px">AI-POWERED · ИНТЕЛЛЕКТ</div>
+<div class="icon-3d" style="background:linear-gradient(135deg,#f59e0b,#d97706);margin-bottom:18px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg></div>
+<div style="font-weight:700;font-size:22px;margin-bottom:12px">Data-driven персонализация</div>
+<div style="color:var(--text-dim);font-size:14px;line-height:1.7">Рекомендательная система на базе трёх групп цифровых следов. Применение методов аналитики данных для повышения точности рекомендаций и эффективности кампаний.</div>
+</div>
+</div>
+
+<!-- Mock UI + Scenarios -->
+<div class="anim" data-delay="300">
+<div style="font-size:12px;color:var(--accent);font-weight:600;letter-spacing:0.1em;margin-bottom:22px">ВИЗУАЛИЗАЦИЯ ЦЕЛЕВОГО КЛИЕНТСКОГО ПУТИ</div>
+<div class="glass-card" style="padding:36px;position:relative;overflow:hidden">
+<div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient)"></div>
+<div class="solution-grid" style="display:grid;grid-template-columns:360px 1fr;gap:40px;align-items:start">
+<!-- Phone -->
+<div class="phone-mock">
+<div style="display:flex;justify-content:space-between;padding:8px 10px 18px;font-size:12px;color:#64748b"><span>9:41</span><span style="display:flex;gap:4px;align-items:center"><svg width="16" height="12" viewBox="0 0 16 12" fill="#64748b"><rect x="0" y="4" width="3" height="8" rx="1"/><rect x="4.5" y="2" width="3" height="10" rx="1"/><rect x="9" y="0" width="3" height="12" rx="1"/><rect x="13" y="3" width="3" height="9" rx="1" opacity=".3"/></svg></span></div>
+<div style="background:linear-gradient(135deg,rgba(168,85,247,0.12),rgba(6,182,212,0.08));border-radius:22px;padding:22px;margin-bottom:16px;border:1px solid rgba(168,85,247,0.12)">
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+<div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#a855f7,#6366f1);display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></div>
+<div><div style="font-weight:700;font-size:20px">Барсик</div><div style="color:var(--text-dim);font-size:13px">Мейн-кун · 3 года · 6.2 кг</div></div>
+</div>
+<div><span class="tag">Активный</span><span class="tag">Стерилизован</span><span class="tag">Чувствит. пищеварение</span></div>
+</div>
+<div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--text-dim)">Триггерные уведомления</div>
+<div class="notif-item"><div class="icon-3d" style="background:linear-gradient(135deg,#a855f7,#7c3aed);width:38px;height:38px;border-radius:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/></svg></div><div><div style="font-size:13px;font-weight:600">Корм заканчивается</div><div style="font-size:11px;color:#a855f7">Заказать Royal Canin Maine Coon →</div></div></div>
+<div class="notif-item"><div class="icon-3d" style="background:linear-gradient(135deg,#06b6d4,#0891b2);width:38px;height:38px;border-radius:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div style="font-size:13px;font-weight:600">Вакцинация через 2 нед.</div><div style="font-size:11px;color:#06b6d4">Записаться к ветеринару →</div></div></div>
+<div class="notif-item"><div class="icon-3d" style="background:linear-gradient(135deg,#f59e0b,#d97706);width:38px;height:38px;border-radius:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg></div><div><div style="font-size:13px;font-weight:600">Антипаразитарная обработка</div><div style="font-size:11px;color:#f59e0b">Подобрать средство →</div></div></div>
+<div style="font-size:13px;font-weight:600;margin:18px 0 10px;color:var(--text-dim)">Персональные рекомендации</div>
+<div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:8px">
+<div style="min-width:108px;background:rgba(255,255,255,0.03);border-radius:16px;padding:14px;border:1px solid rgba(255,255,255,0.05);text-align:center"><div class="icon-3d" style="background:linear-gradient(135deg,#a855f7,#7c3aed);width:44px;height:44px;border-radius:14px;margin:0 auto 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21"/></svg></div><div style="font-size:11px;font-weight:500">Корм для мейн-кунов</div></div>
+<div style="min-width:108px;background:rgba(255,255,255,0.03);border-radius:16px;padding:14px;border:1px solid rgba(255,255,255,0.05);text-align:center"><div class="icon-3d" style="background:linear-gradient(135deg,#06b6d4,#0891b2);width:44px;height:44px;border-radius:14px;margin:0 auto 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div style="font-size:11px;font-weight:500">Витамины для шерсти</div></div>
+<div style="min-width:108px;background:rgba(255,255,255,0.03);border-radius:16px;padding:14px;border:1px solid rgba(255,255,255,0.05);text-align:center"><div class="icon-3d" style="background:linear-gradient(135deg,#f59e0b,#d97706);width:44px;height:44px;border-radius:14px;margin:0 auto 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg></div><div style="font-size:11px;font-weight:500">Когтеточка XL</div></div>
+</div>
+</div>
+<!-- Scenarios -->
+<div>
+<div style="font-weight:700;font-size:24px;margin-bottom:10px">Пользовательские сценарии</div>
+<div style="color:var(--text-dim);font-size:15px;line-height:1.7;margin-bottom:32px">Карточка питомца выступает центральным элементом клиентского опыта: каждое взаимодействие персонализировано на основе данных</div>
+<div class="scenario"><div class="scenario-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/></svg></div><div><div style="font-weight:600;font-size:16px;margin-bottom:5px">Онбординг и создание профиля</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Пользователь заполняет анкетные данные питомца (порода, возраст, вес, особенности здоровья). Система формирует персонализированный план ухода и стартовые рекомендации.</div></div></div>
+<div class="scenario"><div class="scenario-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><div><div style="font-weight:600;font-size:16px;margin-bottom:5px">Триггерные напоминания</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Контекстные уведомления о регулярных покупках, вакцинации, смене рациона — основанные на жизненном цикле питомца и транзакционных паттернах.</div></div></div>
+<div class="scenario"><div class="scenario-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg></div><div><div style="font-weight:600;font-size:16px;margin-bottom:5px">Персональная лента рекомендаций</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Рекомендации товаров и услуг, адаптированные под конкретный профиль: порода, возраст, состояние здоровья, история покупок.</div></div></div>
+<div class="scenario"><div class="scenario-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/></svg></div><div><div style="font-weight:600;font-size:16px;margin-bottom:5px">Подписочная модель и автозаказ</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Регулярные товары (корм, наполнитель, средства ухода) интегрированы в подписочную модель с гибким расписанием и автоматическим оформлением.</div></div></div>
+</div>
+</div></div></div>
+
+<!-- Digital Traces -->
+<div class="anim" data-delay="400" style="margin-top:48px">
+<div style="font-size:12px;color:var(--accent);font-weight:600;letter-spacing:0.1em;margin-bottom:18px">КЛАССИФИКАЦИЯ ЦИФРОВЫХ СЛЕДОВ</div>
+<div class="grid-3">
+<div class="glass-card" style="padding:28px;border-bottom:2px solid #a855f7"><div class="icon-3d" style="background:linear-gradient(135deg,#a855f7,#7c3aed);margin-bottom:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div><div style="font-weight:600;font-size:16px;margin-bottom:8px">Поведенческие данные</div><div style="color:var(--text-dim);font-size:13px;line-height:1.6">Просмотры, клики, поисковые запросы, использование фильтров, реакции на промо-механики — для реконструкции пользовательских сценариев</div></div>
+<div class="glass-card" style="padding:28px;border-bottom:2px solid #06b6d4"><div class="icon-3d" style="background:linear-gradient(135deg,#06b6d4,#0891b2);margin-bottom:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/></svg></div><div style="font-weight:600;font-size:16px;margin-bottom:8px">Транзакционные паттерны</div><div style="color:var(--text-dim);font-size:13px;line-height:1.6">Частота и регулярность покупок, структура корзины, участие в программах лояльности — для оценки потенциала удержания и кросс-продаж</div></div>
+<div class="glass-card" style="padding:28px;border-bottom:2px solid #f59e0b"><div class="icon-3d" style="background:linear-gradient(135deg,#f59e0b,#d97706);margin-bottom:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></div><div style="font-weight:600;font-size:16px;margin-bottom:8px">Профиль питомца</div><div style="color:var(--text-dim);font-size:13px;line-height:1.6">Вид, порода, возраст, вес, состояние здоровья, уровень активности — центральный элемент персонализации, ранее используемый фрагментарно</div></div>
+</div></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ PROTOTYPE ═══════════════════ -->
+<section id="prototype" class="section" style="text-align:center">
+<div class="anim">
+<div class="mono" style="color:var(--accent);font-size:12px;font-weight:600;letter-spacing:0.12em;margin-bottom:14px">05 / ПРОТОТИП</div>
+<h2 style="font-size:40px;font-weight:700;line-height:1.2;letter-spacing:-0.02em;margin-bottom:16px">Интерактивный <span class="gradient-text">прототип приложения</span></h2>
+<p style="color:var(--text-dim);font-size:16px;max-width:550px;margin:0 auto 44px;line-height:1.7">Функциональный макет мобильного приложения, демонстрирующий интеграцию карточки питомца, триггерных сценариев и персонализированных рекомендаций</p>
+</div>
+<div class="anim glass-card" data-delay="150" style="max-width:640px;margin:0 auto;padding:56px 44px;position:relative;overflow:hidden">
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(168,85,247,0.06),transparent 70%)"></div>
+<div style="position:relative;z-index:1">
+<div class="icon-3d" style="background:var(--gradient);width:88px;height:88px;border-radius:26px;margin:0 auto 28px;box-shadow:0 0 50px rgba(168,85,247,0.35)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+<a href="https://papaboubadiop.github.io/petly-prototype/" target="_blank" rel="noopener noreferrer" class="glow-btn" style="font-size:18px;padding:20px 44px">Открыть интерактивный прототип <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg></a>
+<div style="margin-top:18px;font-size:13px;color:var(--text-dim)">Откроется в новой вкладке · GitHub Pages</div>
+</div></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ CONCLUSION ═══════════════════ -->
+<section id="conclusion" class="section">
+<div class="anim">
+<div class="mono" style="color:var(--accent);font-size:12px;font-weight:600;letter-spacing:0.12em;margin-bottom:14px">06 / ЗАКЛЮЧЕНИЕ И РЕЗУЛЬТАТЫ</div>
+<h2 style="font-size:40px;font-weight:700;line-height:1.2;max-width:750px;letter-spacing:-0.02em;margin-bottom:52px">Ключевые результаты <span class="gradient-text">исследования</span></h2>
+</div>
+<div class="grid-2" style="margin-bottom:52px">
+<div class="anim glass-card" style="padding:32px;display:flex;gap:18px;align-items:flex-start"><div class="icon-3d" style="background:linear-gradient(135deg,#a855f7,#7c3aed);flex-shrink:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><div><div style="font-weight:600;font-size:17px;margin-bottom:8px">Прогнозируемый рост LTV</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Персонализация, кросс-продажи и подписочные модели, основанные на профиле питомца, позволяют прогнозировать увеличение жизненной ценности клиента</div></div></div>
+<div class="anim glass-card" data-delay="100" style="padding:32px;display:flex;gap:18px;align-items:flex-start"><div class="icon-3d" style="background:linear-gradient(135deg,#06b6d4,#0891b2);flex-shrink:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div style="font-weight:600;font-size:17px;margin-bottom:8px">Повышение retention</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Триггерные коммуникации, привязанные к жизненному циклу питомца, формируют привычку регулярного взаимодействия и снижают отток</div></div></div>
+<div class="anim glass-card" data-delay="200" style="padding:32px;display:flex;gap:18px;align-items:flex-start"><div class="icon-3d" style="background:linear-gradient(135deg,#f59e0b,#d97706);flex-shrink:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg></div><div><div style="font-weight:600;font-size:17px;margin-bottom:8px">Клиенториентированный опыт</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Карточка питомца как центральный элемент трансформирует платформу из «склада товаров» в сервис, ориентированный на заботу о питомце</div></div></div>
+<div class="anim glass-card" data-delay="300" style="padding:32px;display:flex;gap:18px;align-items:flex-start"><div class="icon-3d" style="background:linear-gradient(135deg,#ec4899,#db2777);flex-shrink:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></div><div><div style="font-weight:600;font-size:17px;margin-bottom:8px">Методический вклад</div><div style="color:var(--text-dim);font-size:14px;line-height:1.7">Предложен подход к проектированию цифрового решения, сочетающий анализ цифровых следов, качественные исследования и сценарное моделирование</div></div></div>
+</div>
+<div class="anim glass-card" data-delay="400" style="padding:48px;text-align:center;background:linear-gradient(135deg,rgba(168,85,247,0.05),rgba(6,182,212,0.03));border-color:rgba(168,85,247,0.12)">
+<h3 style="font-size:28px;font-weight:700;margin-bottom:14px">От «склада товаров» — к <span class="gradient-text">сервису заботы о питомцах</span></h3>
+<p style="color:var(--text-dim);font-size:16px;max-width:580px;margin:0 auto 32px;line-height:1.7">Pet-care маркетплейс нового поколения строится вокруг данных о питомце, а не вокруг каталога товаров. Исследование подтверждает востребованность такого подхода.</p>
+<a href="#prototype" class="glow-btn" style="font-size:17px;padding:18px 40px">Попробовать прототип <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<section class="section" style="text-align:center;padding-bottom:70px">
+<div class="anim">
+<div style="font-size:14px;color:var(--accent);font-weight:600;letter-spacing:0.1em;margin-bottom:18px">СПАСИБО ЗА ВНИМАНИЕ</div>
+<h2 style="font-size:36px;font-weight:700;margin-bottom:14px">Готов ответить на <span class="gradient-text">ваши вопросы</span></h2>
+<p style="color:var(--text-dim);font-size:16px;margin-bottom:36px">Неводничий Дмитрий · Университет ИТМО · КМУ 2026</p>
+<div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap">
+<a href="mailto:nevodnichiy.study@gmail.com" class="outline-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> nevodnichiy.study@gmail.com</a>
+<a href="https://github.com/papaboubadiop" target="_blank" rel="noopener noreferrer" class="outline-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a>
+</div></div>
+<div style="margin-top:70px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.04);font-size:12px;color:#475569">КМУ ИТМО · 2026 · Разработка цифрового решения для нишевого онлайн-маркетплейса в сегменте pet-care</div>
+</section>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){const d=parseInt(el.target.dataset.delay||0);setTimeout(()=>el.target.classList.add('visible'),d);obs.unobserve(el.target)}})},{threshold:.12});
+document.querySelectorAll('.anim').forEach(el=>obs.observe(el));
+const barObs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.querySelectorAll('.bar-fill').forEach((b,i)=>{setTimeout(()=>{b.style.width=b.dataset.width+'%'},i*120)});barObs.unobserve(el.target)}})},{threshold:.25});
+const bc=document.getElementById('bar-chart');if(bc)barObs.observe(bc);
+const chObs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){document.querySelectorAll('.ch-bar').forEach((b,i)=>{setTimeout(()=>{b.style.height=b.dataset.height+'px'},i*180)});chObs.unobserve(el.target)}})},{threshold:.15});
+document.querySelectorAll('.ch-bar').forEach(b=>{b.style.height='0px'});
+const cp=document.querySelector('.ch-bar')?.closest('.glass-card');if(cp)chObs.observe(cp);
+window.addEventListener('scroll',()=>{document.getElementById('navbar').style.boxShadow=window.scrollY>50?'0 4px 30px rgba(0,0,0,0.4)':'none'},{passive:true});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})})});
+</script>
+</body>
+</html>
